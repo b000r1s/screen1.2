@@ -1,0 +1,16 @@
+{
+  "name": "screen-for-two",
+  "version": "1.2.0",
+  "description": "Private screen sharing and live chat for two people using WebRTC and WebSocket",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.17.0"
+  }
+}

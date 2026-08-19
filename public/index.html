@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Screen for Two</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main id="setupScreen" class="screen">
+    <div class="signal-frame">
+      <div class="rec-dot" aria-hidden="true"></div>
+      <p class="eyebrow">PRIVATE CHANNEL · 2 PEOPLE</p>
+      <h1>Screen for Two</h1>
+      <p class="subtitle">
+        A private screen sharing room for two people. Create a room, send the
+        link to your friend, and connect with high quality screen sharing and
+        live chat directly in your browser.
+      </p>
+
+      <div class="identity-bar">
+        <div class="profile-preview">
+          <img id="profileAvatar" class="profile-avatar" alt="Profile" />
+          <div class="profile-copy">
+            <strong id="profileName">Not signed in</strong>
+            <span id="profileStatus">Sign in with Google to keep your profile</span>
+          </div>
+        </div>
+        <button id="googleLoginBtn" class="btn google-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.35 12.27c0-.73-.07-1.43-.2-2.1H12v3.98h5.23a4.47 4.47 0 0 1-1.94 2.93v2.43h3.14c1.84-1.69 2.92-4.18 2.92-7.24Z" fill="#4285F4"/><path d="M12 21.5c2.63 0 4.84-.87 6.45-2.35l-3.14-2.43c-.87.58-1.98.93-3.31.93-2.55 0-4.71-1.72-5.49-4.03H3.27v2.51A9.74 9.74 0 0 0 12 21.5Z" fill="#34A853"/><path d="M6.51 13.62A5.85 5.85 0 0 1 6.2 12c0-.56.1-1.11.31-1.62V7.87H3.27A9.75 9.75 0 0 0 2.25 12c0 1.57.38 3.06 1.02 4.13l3.24-2.51Z" fill="#FBBC05"/><path d="M12 6.35c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.84 3.39 14.63 2.5 12 2.5a9.74 9.74 0 0 0-8.73 5.37l3.24 2.51C7.29 8.07 9.45 6.35 12 6.35Z" fill="#EA4335"/></svg>
+          <span id="googleLoginText">Continue with Google</span>
+        </button>
+      </div>
+
+      <button id="createBtn" class="btn primary">Create room</button>
+
+      <div id="nicknameDialog" class="nickname-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="nicknameTitle">
+        <div class="nickname-card">
+          <p class="chat-eyebrow">IDENTITY</p>
+          <h2 id="nicknameTitle">Choose your nickname</h2>
+          <p id="nicknameHint" class="nickname-hint">This is the name your friend will see in the room.</p>
+          <input id="nicknameInput" class="nickname-input" maxlength="24" autocomplete="nickname" placeholder="Your nickname" />
+          <button id="nicknameContinueBtn" class="btn primary">Continue</button>
+        </div>
+      </div>
+
+      <div id="linkBox" class="link-box hidden">
+        <p class="link-label">Send this link to the other person:</p>
+        <div class="link-row">
+          <input id="linkInput" type="text" readonly aria-label="Invite link" />
+          <button id="copyBtn" class="btn secondary">Copy</button>
+        </div>
+        <p class="hint">Only two people can join the same room.</p>
+      </div>
+    </div>
+  </main>
+
+  <main id="callScreen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="rec-dot small" aria-hidden="true"></span>
+        <h2>Screen for Two</h2>
+      </div>
+      <span id="status" class="status">Connecting</span>
+    </header>
+
+    <div class="people-strip" aria-label="People in room">
+      <div class="person-chip" id="localPersonChip">
+        <img class="person-avatar" id="localPersonAvatar" alt="" />
+        <span class="person-dot"></span>
+        <span class="person-name" id="localPersonName">You</span>
+        <span class="person-role" id="localPersonRole">Guest</span>
+        <span class="mic-status muted" id="localMicStatus" title="Microphone muted" aria-label="Microphone muted"></span>
+      </div>
+      <div class="person-chip" id="remotePersonChip">
+        <img class="person-avatar" id="remotePersonAvatar" alt="" />
+        <span class="person-dot"></span>
+        <span class="person-name" id="remotePersonName">Waiting for friend</span>
+        <span class="person-role" id="remotePersonRole"></span>
+        <span class="mic-status muted" id="remoteMicStatus" title="Microphone muted" aria-label="Microphone muted"></span>
+      </div>
+    </div>
+
+    <section class="controls">
+      <label for="qualitySelect">Sharing quality</label>
+      <select id="qualitySelect">
+        <option value="low">Light · 720p · 15fps</option>
+        <option value="medium" selected>Standard · 1080p · 30fps</option>
+        <option value="high">High · 1080p · 60fps</option>
+        <option value="ultra">Maximum · 4K · 30fps</option>
+      </select>
+
+      <button id="startShareBtn" class="btn primary">Share my screen</button>
+      <button id="stopShareBtn" class="btn danger" disabled>Stop sharing</button>
+      <button id="callCopyBtn" class="btn secondary">Copy room link</button>
+      <button id="micBtn" class="btn secondary">Enable microphone</button>
+      <button id="leaveRoomBtn" class="btn secondary">Leave room</button>
+      <button id="deleteRoomBtn" class="btn danger hidden">Delete room</button>
+    </section>
+
+    <section class="workspace">
+      <div class="video-grid">
+        <div class="video-tile" id="localTile">
+          <video id="localVideo" autoplay muted playsinline></video>
+          <span class="tile-label">You <span id="localLiveTag" class="live-tag hidden">LIVE</span></span>
+          <button class="fullscreen-btn hidden" id="localFullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+          <div class="empty-hint" id="localEmptyHint">Your screen will appear here when you share it</div>
+        </div>
+        <div class="video-tile" id="remoteTile">
+          <video id="remoteVideo" autoplay muted playsinline></video>
+          <audio id="remoteAudio" autoplay></audio>
+          <span class="tile-label">Friend <span id="remoteLiveTag" class="live-tag hidden">LIVE</span></span>
+          <button class="fullscreen-btn hidden" id="remoteFullscreenBtn" title="Fullscreen" aria-label="Fullscreen">⛶</button>
+          <div class="empty-hint" id="remoteEmptyHint">Waiting for your friend to share a screen</div>
+        </div>
+      </div>
+
+      <aside class="chat-panel" aria-label="Chat">
+        <div class="chat-header">
+          <div>
+            <p class="chat-eyebrow">PRIVATE CHAT</p>
+            <h3>Messages</h3>
+          </div>
+          <span id="chatState" class="chat-state">Offline</span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" rows="2" maxlength="2000" placeholder="Type a message..." aria-label="Message"></textarea>
+          <button id="sendChatBtn" class="btn primary" type="submit">Send</button>
+        </form>
+      </aside>
+    </section>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="client.js"></script>
+</body>
+</html>
